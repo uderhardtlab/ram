@@ -1,4 +1,14 @@
 // Test mock of the Claude desktop interface. All paths, tokens, and replies in this file are placeholders.
+// A test sets these window variables before the page loads:
+//   __mode    "full" (default), "install" (only the install offer), "none" (no desktop interface)
+//   __perm    state of the full-access permission: "granted" (default) or "prompt"
+//   __first   text of the blind first answers
+//   __joint   text of the joint answer
+//   __deny    truthy: Claude Code reports refused tools
+//   __plain   truthy: Claude Code prints plain text, not JSON
+//   __noTool  truthy: the Paperpile connector has no add tool
+//   __preset  object {path: content} of files that exist at the start
+// The mock records: __calls, __prompts, __files, __unset, __icon, __ppArgs.
 (() => {
   const reply = (prog, args, stdin) => {
     const a = args.join(" ");
@@ -12,8 +22,9 @@
     if (p.includes("from the draft and the two independent audits")) return "## Joint answer\nClaim A [5].\n\n## Not verified\n- Claim C: no access to the full text.\n\n## Open disagreements\nNone\n\n## Confidence\nMedium.\n\n## References\n5. Example. doi:10.3389/fimmu.2015.00261";
     if (p.includes("## Audit table")) return "## Audit table\n| Claim | Citation | Verdict | Evidence |\n|---|---|---|---|\n| Claim A | [5] | " + (who === "claude" ? "confirmed" : "not checked") + " | The abstract states claim A |\n| Claim B | [4] | not supported | The source gives no such value |\n\n## Corrections\n- Remove claim B.";
     if (p.includes("single line: APPROVED")) return "- The joint answer omits the limit definition.";
-    if (p.includes("## Joint answer")) return window.__joint;
+    if (p.includes("## Joint answer")) return window.__joint || "## Joint answer\nThe value is 1 [1].\n\n## Open disagreements\nNone\n\n## Confidence\nHigh.";
     if (p.includes("## Revised answer")) return "## Critique\n- No proof for `1/3 * 3`.\n\n## Concessions\nThe series argument is correct.\n\n## Revised answer\nThe value is 1.\n\nOBJECTIONS: " + (who === "claude" ? "NONE" : "REMAIN");
+    if (window.__first) return window.__first;
     return "First answer by " + who + " [" + a.replace(p, "<prompt>") + "]. The value is 1.";
   };
   window.__calls = [];

@@ -71,13 +71,18 @@ Claude asks for the permission again after each new published version.
 | `src/build_artifact.py` | Builds `app/index.html` from the script and the page markup |
 | `assets/logo.svg` | The animated logo of this page |
 | `test/desktop_mock.js` | A mock of the Claude desktop interface for browser tests |
+| `test/run_tests.py` | Browser tests against the mock |
+| `CLAUDE.md` | Project notes for work on the code with Claude Code |
 | `legacy/` | Earlier versions that run without the Claude desktop app |
 
-Build the page after a change:
+Build and test the page after a change:
 
 ```
 python3 src/build_artifact.py
+python3 test/run_tests.py
 ```
+
+The tests need Playwright and Chrome. They use the mock and do not start the real tools.
 
 The page markup and the base CSS are in the `PAGE` string of `legacy/ram_app.py`. The build script reads them from there.
 
