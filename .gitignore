@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.DS_Store
+duet_transcripts/
+ram_transcripts/
