@@ -111,6 +111,6 @@ Read each cited publication yourself before you use a claim in your own work.
 
 ## Licenses
 
-- This repository has no license file for the RAM code yet.
+- The RAM code is under the MIT License. See `LICENSE`.
 - MathJax is under the Apache License 2.0. See `THIRD_PARTY_LICENSES/MathJax-LICENSE.txt`.
 - The name is a reference to the band Rage Against the Machine. RAM has no connection to the band.
