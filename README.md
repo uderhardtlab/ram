@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.svg" width="260" alt="Animated logo: two rams hit their heads together">
+</p>
+
 # RAM: Reason Against the Machines
 
 RAM is a desktop app in which two AI models discuss one question and write a joint answer.
@@ -65,6 +69,7 @@ Claude asks for the permission again after each new published version.
 | `app/mathjax-tex-svg.js` | MathJax 3.2.2, unchanged |
 | `src/artifact_script.js` | The page script: protocol, CLI calls, rendering |
 | `src/build_artifact.py` | Builds `app/index.html` from the script and the page markup |
+| `assets/logo.svg` | The animated logo of this page |
 | `test/desktop_mock.js` | A mock of the Claude desktop interface for browser tests |
 | `legacy/` | Earlier versions that run without the Claude desktop app |
 
