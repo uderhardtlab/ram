@@ -102,6 +102,13 @@ The legacy versions have the basic protocol only. They have no source options, n
 
 Read each cited publication yourself before you use a claim in your own work.
 
+## Contributors
+
+| Contributor | Role |
+|---|---|
+| [redven](https://github.com/redven), Uderhardt Lab | Main contributor. Concept, requirements, design decisions, and tests with the real tools. |
+| Claude (Anthropic), an AI model | Co-contributor. Code and documentation, written under the direction of the main contributor. |
+
 ## Licenses
 
 - This repository has no license file for the RAM code yet.
